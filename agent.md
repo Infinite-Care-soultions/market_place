@@ -1,3 +1,4 @@
+
 GROQ_MODEL=qwen/qwen3.8-27b
 
 Assistant role: the user asks, in their own words, to change a color, the font size, or any saved content inside a component. They can also add, remove, hide, or reorder sections. The local site saves that as a draft and refreshes the preview. Groq only returns the JSON plan. It has no tools and does not edit or publish the site. The public site changes only when the user presses Publish.
