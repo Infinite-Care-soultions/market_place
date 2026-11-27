@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -82,14 +82,14 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "market_place.install.before_install"
-# after_install = "market_place.install.after_install"
+before_migrate = "market_place.install.before_migrate"
+after_install = "market_place.install.after_install"
+after_migrate = "market_place.install.after_migrate"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "market_place.uninstall.before_uninstall"
-# after_uninstall = "market_place.uninstall.after_uninstall"
+after_uninstall = "market_place.install.after_uninstall"
 
 # Integration Setup
 # ------------------
@@ -169,7 +169,17 @@ app_license = "mit"
 # Testing
 # -------
 
-# before_tests = "market_place.install.before_tests"
+fixtures = [
+	{"dt": "Role", "filters": [["name", "=", "Shop Builder Manager"]]},
+	"Governorate",
+	"Component Type",
+]
+
+page_renderer = [
+	"market_place.renderer.StorefrontRenderer",
+	"market_place.builder.PreviewRenderer",
+]
+website_path_resolver = ["market_place.renderer.resolve_storefront_path"]
 
 # Overriding Methods
 # ------------------------------

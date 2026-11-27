@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="{{ language }}" dir="{{ direction }}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="csrf-token" content="{{ csrf_token or '' }}">
+	{% if preview %}<meta name="robots" content="noindex">{% endif %}
+	{% if theme.favicon %}<link rel="icon" href="{{ theme.favicon }}">{% endif %}
+	<title>{{ page["seo_title_en"] if language == "en" else page["seo_title_ar"] }}</title>
+	<meta name="description" content="{{ page["seo_description_en"] if language == "en" else page["seo_description_ar"] }}">
+	{% for alt in alternates or [] %}
+	<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.href }}">
+	{% endfor %}
+	<link rel="stylesheet" href="/assets/market_place/css/storefront.css?v={{ asset_version }}">
+	<style>{{ css }}</style>
+</head>
+<body class="mp-button-{{ (theme.button_style or 'Filled')|lower }}" data-added="{% if language == 'en' %}Added to cart{% else %}تمت الإضافة إلى السلة{% endif %}" data-saved="{% if language == 'en' %}Saved{% else %}تم الحفظ{% endif %}" data-currency="{% if language == 'en' %}EGP{% else %}ج.م{% endif %}" data-label-add="{% if language == 'en' %}Add to cart{% else %}أضف إلى السلة{% endif %}" data-label-out="{% if language == 'en' %}Out of stock{% else %}غير متوفر{% endif %}" data-label-save="{% if language == 'en' %}Save{% else %}حفظ{% endif %}" data-label-new="{% if language == 'en' %}New{% else %}جديد{% endif %}" data-label-removed="{% if language == 'en' %}Removed from wishlist{% else %}تمت الإزالة من المفضلة{% endif %}" data-label-category="{% if language == 'en' %}Category{% else %}قسم{% endif %}" data-label-all-results="{% if language == 'en' %}See all results for{% else %}عرض كل النتائج لـ{% endif %}" data-label-soon="{% if language == 'en' %}Price coming soon{% else %}السعر قريباً{% endif %}" data-label-unavailable="{% if language == 'en' %}Not available yet{% else %}غير متاح للشراء حالياً{% endif %}">
+	<span id="mp-top" tabindex="-1"></span>
+	<a class="mp-skip" href="#mp-content">{% if language == "en" %}Skip to content{% else %}تخطي إلى المحتوى{% endif %}</a>
+	{% include "market_place/templates/storefront/header.html" %}
+	<main id="mp-content">
+		{% set en = language == "en" %}
+		{% from "market_place/templates/macros.html" import product_card, qty_input with context %}
+		{% if view == "product" and product %}
+			<article class="mp-wrap mp-product" data-item-code="{{ product.item_code }}">
+				<div class="mp-product-media">
+					{% if product.image %}<img src="{{ product.image }}" alt="{{ product.item_name }}" loading="lazy">{% else %}<span class="mp-noimage" aria-hidden="true">{{ mp_icon("paw") | safe }}</span>{% endif %}
+				</div>
+				<div class="mp-product-info">
+					<h1>{{ product.item_name }}</h1>
+					{% if product.rate is not none %}<p class="mp-price mp-price-lg">{{ "%.2f"|format(product.rate) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}</p>{% else %}<p class="mp-price mp-price-soon">{% if en %}Price coming soon{% else %}السعر قريباً{% endif %}</p>{% endif %}
+					<div class="mp-product-actions">
+						{% if product.rate is not none and product.in_stock != false %}
+						<form method="post" class="mp-buy">
+							<input type="hidden" name="action" value="add">
+							<input type="hidden" name="item_code" value="{{ product.item_code }}">
+							{{ qty_input("1", "mp-product-qty") }}
+							<button class="mp-button mp-button-lg" type="submit">{{ mp_icon("cart") | safe }}<span>{% if en %}Add to cart{% else %}أضف إلى السلة{% endif %}</span></button>
+						</form>
+						{% elif product.rate is none %}
+						<button class="mp-button mp-button-lg" type="button" disabled>{% if en %}Not available yet{% else %}غير متاح للشراء حالياً{% endif %}</button>
+						{% else %}
+						<button class="mp-button mp-button-lg" type="button" disabled>{% if en %}Out of stock{% else %}غير متوفر{% endif %}</button>
+						{% endif %}
+						<form method="post">
+							<input type="hidden" name="action" value="wish">
+							<input type="hidden" name="item_code" value="{{ product.item_code }}">
+							<button class="mp-button mp-button-secondary mp-button-lg" type="submit">{{ mp_icon("heart") | safe }}<span>{% if en %}Save{% else %}حفظ{% endif %}</span></button>
+						</form>
+					</div>
+					<div class="mp-product-description">{{ product.description | safe }}</div>
+				</div>
+			</article>
+		{% elif view == "cart" %}
+			<div class="mp-wrap mp-cart-page">
+				<h1>{% if en %}Cart{% else %}السلة{% endif %}</h1>
+				{% if cart.lines %}
+				<div class="mp-cart-layout">
+					<ul class="mp-cart-lines cart">
+						{% for line in cart.lines %}
+						<li class="mp-cart-line" data-cart-item="{{ line.item_code }}">
+							<a class="mp-cart-thumb" href="/product/{{ line.item_code }}" aria-hidden="true" tabindex="-1">{% if line.image %}<img src="{{ line.image }}" alt="" loading="lazy">{% else %}<span class="mp-noimage">{{ mp_icon("paw") | safe }}</span>{% endif %}</a>
+							<div class="mp-cart-info">
+								<a class="mp-cart-name" href="/product/{{ line.item_code }}">{{ line.item_name }}</a>
+								{% if line.rate is not none %}<span class="mp-cart-rate">{{ "%.2f"|format(line.rate) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}</span>{% else %}<span class="mp-price-soon">{% if en %}Price coming soon{% else %}السعر قريباً{% endif %}</span>{% endif %}
+							</div>
+							<form method="post" class="mp-cart-qty" data-mp-qty-form>
+								<input type="hidden" name="action" value="update">
+								<input type="hidden" name="item_code" value="{{ line.item_code }}">
+								{{ qty_input(line.qty | int if line.qty == line.qty | int else line.qty, "qty-" ~ loop.index) }}
+								<button class="mp-button mp-button-secondary mp-button-sm" type="submit" data-mp-qty-submit>{% if en %}Update{% else %}تحديث{% endif %}</button>
+							</form>
+							{% if line.amount is not none %}<strong class="mp-cart-amount">{{ "%.2f"|format(line.amount) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}</strong>{% endif %}
+							<form method="post" class="mp-cart-remove">
+								<input type="hidden" name="action" value="remove">
+								<input type="hidden" name="item_code" value="{{ line.item_code }}">
+								<button class="mp-button mp-button-ghost mp-button-sm" type="submit" aria-label="{% if en %}Remove {{ line.item_name }}{% else %}حذف {{ line.item_name }}{% endif %}">{{ mp_icon("close") | safe }}<span>{% if en %}Remove{% else %}حذف{% endif %}</span></button>
+							</form>
+						</li>
+						{% endfor %}
+					</ul>
+					<aside class="mp-cart-summary" aria-label="{% if en %}Order summary{% else %}ملخص الطلب{% endif %}">
+						<h2>{% if en %}Order summary{% else %}ملخص الطلب{% endif %}</h2>
+						<dl>
+							<div><dt>{% if en %}Items total{% else %}إجمالي المنتجات{% endif %}</dt><dd data-cart-total="{{ "%.2f"|format(cart.total) }}">{{ "%.2f"|format(cart.total) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}</dd></div>
+							{% if cart.shipping %}
+							<div class="mp-shipping-preview" data-shipping-preview="{{ cart.shipping.governorate }}"><dt>{% if en %}Shipping to {{ cart.shipping.label }}{% else %}الشحن إلى {{ cart.shipping.label }}{% endif %}</dt><dd>{% if cart.shipping.free %}{% if en %}Free{% else %}مجاني{% endif %}{% else %}{{ "%.2f"|format(cart.shipping.fee) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}{% endif %}</dd></div>
+							{% endif %}
+						</dl>
+						<p class="mp-hint">{% if en %}The final shipping fee is calculated at checkout.{% else %}تحسب رسوم الشحن النهائية عند إتمام الطلب.{% endif %}</p>
+						<a class="mp-button mp-button-lg mp-button-block" href="/checkout">{% if en %}Checkout{% else %}إتمام الطلب{% endif %}</a>
+						<a class="mp-button mp-button-ghost mp-button-block" href="/shop">{% if en %}Continue shopping{% else %}متابعة التسوق{% endif %}</a>
+					</aside>
+				</div>
+				{% else %}
+				<div class="mp-empty">
+					<p>{% if en %}Your cart is empty{% else %}السلة فارغة{% endif %}</p>
+					<a class="mp-button" href="/shop">{% if en %}Start shopping{% else %}ابدأ التسوق{% endif %}</a>
+				</div>
+				{% endif %}
+			</div>
+		{% elif view == "checkout" %}
+			<div class="mp-wrap mp-checkout-page">
+				<h1>{% if en %}Checkout{% else %}إتمام الطلب{% endif %}</h1>
+				{% if checkout.error %}<p class="mp-alert mp-alert-error" role="alert">{{ checkout.error }}</p>{% endif %}
+				{% if checkout.notice %}<p class="mp-alert mp-alert-info" role="status">{% if en %}We received your request.{% else %}تم استلام الطلب.{% endif %}</p>{% endif %}
+				<form class="mp-checkout mp-form" method="post">
+					<input type="hidden" name="idempotency_key" value="{{ checkout.idempotency_key }}">
+					<div class="mp-control">
+						<label for="mp-co-name">{% if en %}Full name{% else %}الاسم بالكامل{% endif %} <span class="mp-required" aria-hidden="true">*</span></label>
+						<input id="mp-co-name" class="mp-input" name="customer_name" autocomplete="name" minlength="2" maxlength="140" required>
+					</div>
+					<div class="mp-control">
+						<label for="mp-co-mobile">{% if en %}Mobile number{% else %}رقم الموبايل{% endif %} <span class="mp-required" aria-hidden="true">*</span></label>
+						<input id="mp-co-mobile" class="mp-input" name="mobile" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="mp-co-mobile-hint" required>
+						<small id="mp-co-mobile-hint" class="mp-hint">{% if en %}Egyptian mobile, e.g. 01012345678{% else %}رقم موبايل مصري، مثل 01012345678{% endif %}</small>
+					</div>
+					<div class="mp-control">
+						<label for="mp-co-gov">{% if en %}Governorate{% else %}المحافظة{% endif %} <span class="mp-required" aria-hidden="true">*</span></label>
+						<select id="mp-co-gov" class="mp-select" name="governorate_key" required>
+							<option value="" disabled{% if not checkout.selected_governorate %} selected{% endif %}>{% if en %}Choose a governorate{% else %}اختر المحافظة{% endif %}</option>
+							{% for row in checkout.governorates %}<option value="{{ row.key }}"{% if row.key == checkout.selected_governorate %} selected{% endif %}>{{ row.label }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="mp-control">
+						<label for="mp-co-address">{% if en %}Delivery address{% else %}عنوان التوصيل{% endif %} <span class="mp-required" aria-hidden="true">*</span></label>
+						<textarea id="mp-co-address" class="mp-textarea" name="address" autocomplete="street-address" minlength="10" maxlength="240" rows="3" placeholder="{% if en %}Street, building, floor, landmark{% else %}الشارع، رقم العقار، الدور، علامة مميزة{% endif %}" required></textarea>
+					</div>
+					<div class="mp-control">
+						<label for="mp-co-notes">{% if en %}Notes (optional){% else %}ملاحظات (اختياري){% endif %}</label>
+						<textarea id="mp-co-notes" class="mp-textarea" name="order_notes" maxlength="1000" rows="2"></textarea>
+					</div>
+					<input name="company_website" class="mp-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+					<button class="mp-button mp-button-lg mp-button-block" type="submit">{% if en %}Place order{% else %}تأكيد الطلب{% endif %}</button>
+				</form>
+			</div>
+		{% elif view == "confirmation" %}
+			<div class="mp-wrap">
+				<h1>{% if en %}Order confirmation{% else %}تأكيد الطلب{% endif %}</h1>
+				{% if confirmation %}
+				<div class="mp-alert mp-alert-success" role="status">
+					<p>{% if en %}Thank you! Your order number is{% else %}شكراً لك! رقم طلبك هو{% endif %} <strong data-order="{{ confirmation.name }}">{{ confirmation.name }}</strong></p>
+					<p>{{ confirmation.customer_name }}</p>
+				</div>
+				<a class="mp-button" href="/shop">{% if en %}Continue shopping{% else %}متابعة التسوق{% endif %}</a>
+				{% else %}
+				<p>{% if en %}There is no order in this session.{% else %}لا يوجد طلب في هذه الجلسة.{% endif %}</p>
+				{% endif %}
+			</div>
+		{% elif view == "wishlist" %}
+			<div class="mp-wrap">
+				<h1>{% if en %}Wishlist{% else %}المفضلة{% endif %}</h1>
+				{% if wishlist_items %}
+				<ul class="mp-grid products wishlist">
+					{% for item in wishlist_items %}
+					<li data-wish-item="{{ item.item_code }}">{{ product_card(item, language) }}</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<div class="mp-empty">
+					<p>{% if en %}Your wishlist is empty{% else %}المفضلة فارغة{% endif %}</p>
+					<a class="mp-button" href="/shop">{% if en %}Browse products{% else %}تصفح المنتجات{% endif %}</a>
+				</div>
+				{% endif %}
+			</div>
+		{% else %}
+			{% include "market_place/templates/storefront/sections.html" %}
+		{% endif %}
+	</main>
+	{% include "market_place/templates/storefront/footer.html" %}
+	<script src="/assets/market_place/js/storefront.js?v={{ asset_version }}" defer></script>
+</body>
+</html>

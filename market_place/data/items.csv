@@ -1,0 +1,4 @@
+item_code,item_name,item_group,standard_rate,pet_type,life_stage,size,opening_qty
+MP-DOG-FOOD,Dry dog food,Pet Food,85,Dog,Adult,Large,12
+MP-CAT-TOY,Feather cat toy,Pet Toys,40,Cat,All,Small,20
+MP-BIRD-SEED,Bird seed mix,Pet Food,25,Bird,All,Small,15

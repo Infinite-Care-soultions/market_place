@@ -1,0 +1,136 @@
+{% set fields = header.fields if header.fields is mapping else {} %}
+{% set logo_text = fields.title[language] if fields.title is mapping else "" %}
+{% if not logo_text %}
+	{% set logo_text = theme.shop_name_en if language == "en" else theme.shop_name_ar %}
+{% endif %}
+{% set placeholder = fields.search_placeholder[language] if fields.search_placeholder is mapping else "" %}
+{% set show_delivery = true %}
+{% if fields.show_delivery_location is mapping and fields.show_delivery_location.ar == "no" %}
+	{% set show_delivery = false %}
+{% endif %}
+<header class="mp-header" data-component="header">
+	{% if fields.announcement_text is mapping and fields.announcement_text[language] %}
+	<p class="mp-announce">
+		{% if fields.announcement_link is mapping and fields.announcement_link[language] %}
+		<a href="{{ fields.announcement_link[language] }}">{{ fields.announcement_text[language] }}</a>
+		{% else %}
+		{{ fields.announcement_text[language] }}
+		{% endif %}
+	</p>
+	{% endif %}
+	<div class="mp-header-row">
+		<button type="button" class="mp-icon-button mp-menu-button" data-mp-menu aria-expanded="false" aria-controls="mp-drawer" aria-label="{% if language == 'en' %}Menu{% else %}القائمة{% endif %}">
+			{{ mp_icon("paw") | safe }}
+		</button>
+		<a class="mp-logo" href="/">
+			{% if theme.logo %}<img src="{{ theme.logo }}" alt="">{% endif %}
+			{{ logo_text }}
+		</a>
+		<form class="mp-search" action="/shop" method="get" role="search">
+			<label class="mp-sr" for="mp-search">{% if language == "en" %}Search{% else %}بحث{% endif %}</label>
+			<input id="mp-search" type="search" name="q" maxlength="60" placeholder="{{ placeholder }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mp-suggest" data-mp-search>
+			<ul id="mp-suggest" class="mp-suggest" role="listbox" data-mp-suggest hidden></ul>
+			<button type="submit" aria-label="{% if language == 'en' %}Search{% else %}بحث{% endif %}">{{ mp_icon("search") | safe }}</button>
+		</form>
+		<div class="mp-tools">
+			{% if show_delivery %}
+			<div class="mp-delivery" data-mp-delivery>
+				<button type="button" class="mp-delivery-toggle" data-mp-delivery-toggle aria-expanded="false" aria-controls="mp-governorates" aria-haspopup="dialog">
+					{{ mp_icon("delivery") | safe }}
+					<span class="mp-delivery-text">
+						<small>{% if language == "en" %}Deliver to{% else %}التوصيل إلى{% endif %}</small>
+						<strong data-mp-delivery-label>{% if language == "en" %}Select your governorate{% else %}اختر المحافظة{% endif %}</strong>
+					</span>
+					<span class="mp-delivery-caret" aria-hidden="true">{{ mp_icon("chevron") | safe }}</span>
+				</button>
+				<div id="mp-governorates" class="mp-delivery-panel" data-mp-delivery-panel role="dialog" aria-labelledby="mp-governorates-title" hidden>
+					<div class="mp-delivery-head">
+						<strong id="mp-governorates-title">{% if language == "en" %}Choose your delivery governorate{% else %}اختر محافظة التوصيل{% endif %}</strong>
+						<button type="button" class="mp-icon-button" data-mp-delivery-close aria-label="{% if language == 'en' %}Close{% else %}إغلاق{% endif %}">{{ mp_icon("close") | safe }}</button>
+					</div>
+					<label class="mp-sr" for="mp-governorate-filter">{% if language == "en" %}Search governorates{% else %}ابحث عن محافظة{% endif %}</label>
+					<input id="mp-governorate-filter" class="mp-delivery-filter" type="search" autocomplete="off" data-mp-delivery-filter placeholder="{% if language == 'en' %}Search governorates{% else %}ابحث عن محافظة{% endif %}">
+					<ul class="mp-delivery-list" role="listbox" aria-labelledby="mp-governorates-title">
+						{% for row in governorates or [] %}
+						<li><button type="button" role="option" aria-selected="false" data-governorate="{{ row.key }}"{% if row.fee is none %} data-unavailable{% endif %}>
+							<span class="mp-gov-name">{{ row.label }}</span>
+							<small class="mp-gov-fee">{% if row.fee is none %}{% if language == "en" %}Not available yet{% else %}غير متاح حالياً{% endif %}{% elif row.fee == 0 %}{% if language == "en" %}Free{% else %}مجاني{% endif %}{% else %}{{ "%.0f"|format(row.fee) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}{% endif %}</small>
+						</button></li>
+						{% endfor %}
+					</ul>
+					<p class="mp-delivery-empty" data-mp-delivery-empty hidden>{% if language == "en" %}No governorate matches{% else %}لا توجد محافظة بهذا الاسم{% endif %}</p>
+					{% if free_shipping_threshold %}<p class="mp-delivery-free">{% if language == "en" %}Free shipping on orders from {{ free_shipping_threshold }} EGP{% else %}شحن مجاني للطلبات من {{ free_shipping_threshold }} ج.م{% endif %}</p>{% endif %}
+					<p class="mp-delivery-note">{% if language == "en" %}The cart shows the shipping fee. Checkout confirms it.{% else %}تظهر رسوم الشحن في السلة وتُؤكَّد عند إتمام الطلب.{% endif %}</p>
+				</div>
+			</div>
+			{% endif %}
+			{% if theme.english_enabled %}
+			<nav class="mp-languages" aria-label="{% if language == 'en' %}Language{% else %}اللغة{% endif %}">
+				{% if language == "en" %}<a href="?lang=ar" lang="ar" hreflang="ar">العربية</a>{% else %}<a href="?lang=en" lang="en" hreflang="en">English</a>{% endif %}
+			</nav>
+			{% endif %}
+			<a href="/wishlist" aria-label="{% if language == 'en' %}Wishlist{% else %}المفضلة{% endif %}">
+				{{ mp_icon("heart") | safe }}
+				<span class="mp-count" data-wish-count hidden></span>
+			</a>
+			<a href="/cart" aria-label="{% if language == 'en' %}Cart{% else %}السلة{% endif %}">
+				{{ mp_icon("cart") | safe }}
+				<span class="mp-count" data-cart-count hidden></span>
+			</a>
+		</div>
+	</div>
+	{% if header.menu %}
+	<nav class="mp-departments" aria-label="{% if language == 'en' %}Departments{% else %}الأقسام{% endif %}">
+		{% for dept in header.menu %}
+		<div class="mp-dept" data-mp-dept>
+			<button type="button" data-mp-dept-button data-group="{{ dept.name }}" id="dept-{{ loop.index }}" aria-expanded="false" aria-controls="mega-{{ loop.index }}">{{ dept.name }}</button>
+			<div class="mp-mega" id="mega-{{ loop.index }}" role="region" aria-label="{{ dept.name }}">
+				<div class="mp-mega-columns">
+					{% for column in dept.columns %}
+					<div>
+						<h3><a href="{{ column.href }}">{{ column.name }}</a></h3>
+						<ul>
+							{% for link in column.links %}
+							<li><a href="{{ link.href }}">{{ link.name }}</a></li>
+							{% endfor %}
+							{% if column.view_all %}<li><a href="{{ column.view_all }}">{% if language == "en" %}View all{% else %}عرض الكل{% endif %}</a></li>{% endif %}
+						</ul>
+					</div>
+					{% endfor %}
+				</div>
+				{% if dept.featured.src %}
+				<a class="mp-featured" href="{{ dept.featured.href or dept.href }}"><img src="{{ dept.featured.src }}" alt="{{ dept.featured.alt }}"></a>
+				{% endif %}
+				{% if dept.brands %}
+				<div class="mp-brands">
+					<p>{% if language == "en" %}Top brands{% else %}أشهر العلامات{% endif %}</p>
+					{% for brand in dept.brands %}
+					<a href="{{ brand.href }}">{% if brand.image %}<img src="{{ brand.image }}" alt="{{ brand.name }}">{% else %}{{ brand.name }}{% endif %}</a>
+					{% endfor %}
+				</div>
+				{% endif %}
+			</div>
+		</div>
+		{% endfor %}
+	</nav>
+	{% endif %}
+	<p class="mp-live" data-mp-live aria-live="polite"></p>
+</header>
+<div id="mp-drawer" class="mp-drawer" data-mp-drawer hidden role="dialog" aria-modal="true" aria-label="{% if language == 'en' %}Menu{% else %}القائمة{% endif %}">
+	<button type="button" data-mp-close aria-label="{% if language == 'en' %}Close{% else %}إغلاق{% endif %}">{{ mp_icon("close") | safe }}</button>
+	{% for dept in header.menu or [] %}
+	<details>
+		<summary>{{ dept.name }}</summary>
+		<ul>
+			{% for column in dept.columns %}
+			<li><a href="{{ column.href }}">{{ column.name }}</a>
+				<ul>
+					{% for link in column.links %}<li><a href="{{ link.href }}">{{ link.name }}</a></li>{% endfor %}
+				</ul>
+			</li>
+			{% endfor %}
+			<li><a href="{{ dept.href }}">{% if language == "en" %}View all{% else %}عرض الكل{% endif %}</a></li>
+		</ul>
+	</details>
+	{% endfor %}
+</div>

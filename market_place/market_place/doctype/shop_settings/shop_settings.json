@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "creation": "2026-11-17 21:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "guest_checkout_enabled",
+  "owner_notification_email",
+  "owner_whatsapp_number",
+  "order_confirmation_message_ar",
+  "order_confirmation_message_en",
+  "selling_price_list",
+  "default_customer_group",
+  "default_territory",
+  "default_warehouse",
+  "sales_taxes_and_charges_template",
+  "free_shipping_threshold",
+  "delivery_lead_days",
+  "shipping_fees"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "guest_checkout_enabled",
+   "fieldtype": "Check",
+   "label": "Guest Checkout Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "owner_notification_email",
+   "fieldtype": "Data",
+   "label": "Owner Notification Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "owner_whatsapp_number",
+   "fieldtype": "Data",
+   "label": "Owner WhatsApp Number"
+  },
+  {
+   "fieldname": "order_confirmation_message_ar",
+   "fieldtype": "Small Text",
+   "label": "Order Confirmation (Arabic)"
+  },
+  {
+   "fieldname": "order_confirmation_message_en",
+   "fieldtype": "Small Text",
+   "label": "Order Confirmation (English)"
+  },
+  {
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "options": "Price List"
+  },
+  {
+   "fieldname": "default_customer_group",
+   "fieldtype": "Link",
+   "label": "Default Customer Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "default_territory",
+   "fieldtype": "Link",
+   "label": "Default Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "sales_taxes_and_charges_template",
+   "fieldtype": "Link",
+   "label": "Sales Taxes and Charges Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "free_shipping_threshold",
+   "fieldtype": "Currency",
+   "label": "Free Shipping Threshold",
+   "default": "0"
+  },
+  {
+   "fieldname": "delivery_lead_days",
+   "fieldtype": "Int",
+   "label": "Delivery Lead Days",
+   "default": "0"
+  },
+  {
+   "fieldname": "shipping_fees",
+   "fieldtype": "Table",
+   "label": "Shipping Fees",
+   "options": "Shop Shipping Fee"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-17 21:30:00",
+ "module": "Market Place",
+ "name": "Shop Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Shop Builder Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

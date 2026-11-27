@@ -1,0 +1,59 @@
+{
+ "doctype": "Sales Order",
+ "sync_on_migrate": 1,
+ "custom_fields": [
+  {
+   "dt": "Sales Order",
+   "fieldname": "customer_phone",
+   "fieldtype": "Data",
+   "label": "Customer Phone",
+   "insert_after": "customer_name",
+   "module": "Market Place"
+  },
+  {
+   "dt": "Sales Order",
+   "fieldname": "governorate",
+   "fieldtype": "Link",
+   "label": "Governorate",
+   "insert_after": "customer_phone",
+   "module": "Market Place",
+   "options": "Governorate"
+  },
+  {
+   "dt": "Sales Order",
+   "fieldname": "delivery_address_text",
+   "fieldtype": "Small Text",
+   "label": "Delivery Address",
+   "insert_after": "governorate",
+   "module": "Market Place"
+  },
+  {
+   "dt": "Sales Order",
+   "fieldname": "order_notes",
+   "fieldtype": "Small Text",
+   "label": "Order Notes",
+   "insert_after": "delivery_address_text",
+   "module": "Market Place"
+  },
+  {
+   "dt": "Sales Order",
+   "fieldname": "order_source",
+   "fieldtype": "Select",
+   "label": "Order Source",
+   "insert_after": "order_notes",
+   "module": "Market Place",
+   "options": "Website",
+   "default": "Website"
+  },
+  {
+   "dt": "Sales Order",
+   "fieldname": "checkout_request",
+   "fieldtype": "Link",
+   "label": "Checkout Request",
+   "insert_after": "order_source",
+   "module": "Market Place",
+   "options": "Checkout Request"
+  }
+ ],
+ "property_setters": []
+}

@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-11-17 21:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_key",
+  "title",
+  "template_path",
+  "allowed_pages",
+  "field_definitions"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_key",
+   "fieldtype": "Data",
+   "label": "Type Key",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "template_path",
+   "fieldtype": "Data",
+   "label": "Template Path",
+   "reqd": 1
+  },
+  {
+   "fieldname": "allowed_pages",
+   "fieldtype": "Small Text",
+   "label": "Allowed Pages"
+  },
+  {
+   "fieldname": "field_definitions",
+   "fieldtype": "JSON",
+   "label": "Field Definitions",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-17 21:30:00",
+ "module": "Market Place",
+ "name": "Component Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Shop Builder Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:type_key",
+ "title_field": "title"
+}

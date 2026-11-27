@@ -1,0 +1,5 @@
+<section class="mp-section" data-component="hero">
+	{% set slides = fields.get("slides") or [] %}
+	<h1>{% if fields.title[language] %}{{ fields.title[language] }}{% elif slides %}{{ slides[0].headline[language] }}{% endif %}</h1>
+	{% if fields.subtitle[language] %}<p>{{ fields.subtitle[language] }}</p>{% endif %}
+</section>

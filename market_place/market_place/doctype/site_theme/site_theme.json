@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "creation": "2026-11-17 21:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shop_name_ar",
+  "shop_name_en",
+  "logo",
+  "favicon",
+  "primary_color",
+  "secondary_color",
+  "accent_color",
+  "background_color",
+  "text_color",
+  "button_text_color",
+  "heading_font",
+  "body_font",
+  "base_font_size",
+  "border_radius",
+  "button_style",
+  "default_language",
+  "english_enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "shop_name_ar",
+   "fieldtype": "Data",
+   "label": "Shop Name (Arabic)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shop_name_en",
+   "fieldtype": "Data",
+   "label": "Shop Name (English)"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Data",
+   "label": "Primary Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secondary_color",
+   "fieldtype": "Data",
+   "label": "Secondary Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Data",
+   "label": "Accent Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "background_color",
+   "fieldtype": "Data",
+   "label": "Background Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "text_color",
+   "fieldtype": "Data",
+   "label": "Text Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "button_text_color",
+   "fieldtype": "Data",
+   "label": "Button Text Color",
+   "reqd": 1
+  },
+  {
+   "fieldname": "heading_font",
+   "fieldtype": "Select",
+   "label": "Heading Font",
+   "options": "Cairo\nTajawal\nIBM Plex Sans Arabic\nNoto Naskh Arabic",
+   "reqd": 1
+  },
+  {
+   "fieldname": "body_font",
+   "fieldtype": "Select",
+   "label": "Body Font",
+   "options": "Cairo\nTajawal\nIBM Plex Sans Arabic\nNoto Naskh Arabic",
+   "reqd": 1
+  },
+  {
+   "fieldname": "base_font_size",
+   "fieldtype": "Int",
+   "label": "Base Font Size",
+   "default": "16",
+   "reqd": 1
+  },
+  {
+   "fieldname": "border_radius",
+   "fieldtype": "Select",
+   "label": "Border Radius",
+   "options": "Small\nMedium\nLarge",
+   "default": "Medium",
+   "reqd": 1
+  },
+  {
+   "fieldname": "button_style",
+   "fieldtype": "Select",
+   "label": "Button Style",
+   "options": "Filled\nOutline\nSoft",
+   "default": "Filled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_language",
+   "fieldtype": "Select",
+   "label": "Default Language",
+   "options": "ar",
+   "default": "ar",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "english_enabled",
+   "fieldtype": "Check",
+   "label": "English Enabled",
+   "default": "1"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-17 21:30:00",
+ "module": "Market Place",
+ "name": "Site Theme",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Shop Builder Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

@@ -1,0 +1,246 @@
+{% from "market_place/templates/macros.html" import product_card with context %}
+{% for section in page.sections %}
+{% if section_visible(section) %}
+<section class="mp-section mp-wrap" data-component="{{ section.component_type }}">
+	{% set fields = section.fields if section.fields is mapping else {} %}
+	{% set block = section.block if section.block is mapping else {} %}
+	{% if section.component_type == "hero" %}
+		{% set slides = block.slides or [] %}
+		{% set title = fields.title[language] if fields.title is mapping else "" %}
+		{% if slides %}
+		<h1 class="mp-sr">{{ title or slides[0].headline }}</h1>
+		<div class="mp-carousel" data-mp-carousel tabindex="0" data-autoplay="{{ fields.autoplay.ar if fields.autoplay is mapping else 'off' }}" data-interval="{{ fields.interval_seconds.ar if fields.interval_seconds is mapping else '6' }}">
+			<div class="mp-hero-frame">
+				<div class="mp-slides" data-mp-track>
+					{% for slide in slides %}
+					<article class="mp-slide" data-mp-slide>
+						{% if slide.href %}<a href="{{ slide.href }}">{% endif %}
+						<picture>
+							{% if slide.mobile %}<source media="(max-width: 767px)" srcset="{{ slide.mobile }}">{% endif %}
+							<img src="{{ slide.src }}" alt="{{ slide.alt }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+						</picture>
+						{% if slide.headline or slide.subtext or slide.button %}
+						<div class="mp-slide-copy">
+							{% if slide.headline %}<p class="mp-slide-title">{{ slide.headline }}</p>{% endif %}
+							{% if slide.subtext %}<p>{{ slide.subtext }}</p>{% endif %}
+							{% if slide.button %}<span class="mp-button">{{ slide.button }}</span>{% endif %}
+						</div>
+						{% endif %}
+						{% if slide.href %}</a>{% endif %}
+					</article>
+					{% endfor %}
+				</div>
+			</div>
+			{% if not fields.show_arrows is mapping or fields.show_arrows.ar != "no" %}
+			<button type="button" class="mp-prev" data-mp-prev aria-label="{% if language == 'en' %}Previous{% else %}السابق{% endif %}">{{ mp_icon("chevron") | safe }}</button>
+			<button type="button" class="mp-next" data-mp-next aria-label="{% if language == 'en' %}Next{% else %}التالي{% endif %}">{{ mp_icon("chevron") | safe }}</button>
+			{% endif %}
+			{% if not fields.show_dots is mapping or fields.show_dots.ar != "no" %}
+			<div class="mp-dots">
+				{% for slide in slides %}
+				<button type="button" data-mp-dot="{{ loop.index0 }}" aria-label="{{ loop.index }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>
+				{% endfor %}
+			</div>
+			{% endif %}
+			{% if fields.autoplay is mapping and fields.autoplay.ar == "on" %}
+			<button type="button" data-mp-pause aria-pressed="false">{% if language == "en" %}Pause{% else %}إيقاف{% endif %}</button>
+			{% endif %}
+		</div>
+		{% else %}
+		<div class="mp-hero-banner">
+			<h1 class="mp-hero-title">{{ title }}</h1>
+			{% if fields.subtitle is mapping and fields.subtitle[language] %}<p>{{ fields.subtitle[language] }}</p>{% endif %}
+			{% if fields.image is mapping and fields.image[language] %}
+			<img src="{{ fields.image[language] }}" alt="{{ fields.image['alt_' ~ language] or '' }}">
+			{% endif %}
+		</div>
+		{% endif %}
+	{% elif section.component_type == "rich_text" %}
+		<div>{{ fields.body[language] | safe }}</div>
+	{% elif section.component_type == "product_grid" %}
+		<h1>{{ fields.title[language] }}</h1>
+		{% if catalog %}
+		{% set en = language == "en" %}
+		{% set pet_ar = {"Dog": "كلاب", "Cat": "قطط", "Bird": "طيور", "Fish": "أسماك", "Small Animal": "حيوانات صغيرة", "Other": "أخرى"} %}
+		{% set stage_ar = {"All": "كل الأعمار", "Puppy/Kitten": "صغير", "Adult": "بالغ", "Senior": "كبير السن"} %}
+		{% set size_ar = {"All": "كل الأحجام", "Small": "صغير", "Medium": "متوسط", "Large": "كبير"} %}
+		{% set f = catalog.filters %}
+		{% set field_names = {"q": ("Search", "بحث"), "item_group": ("Category", "القسم"), "brand": ("Brand", "العلامة"), "pet_type": ("Pet", "الحيوان"), "life_stage": ("Age", "العمر"), "size": ("Size", "الحجم"), "price_min": ("From", "من"), "price_max": ("To", "إلى")} %}
+		<form class="mp-filters" method="get" data-mp-filters>
+			<div class="mp-filters-top">
+				<div class="mp-input-icon">
+					{{ mp_icon("search") | safe }}
+					<label class="mp-sr" for="mp-shop-q">{% if en %}Search products{% else %}ابحث في المنتجات{% endif %}</label>
+					<input id="mp-shop-q" class="mp-input" type="search" name="q" value="{{ f.q }}" maxlength="60" placeholder="{% if en %}Search products{% else %}ابحث في المنتجات{% endif %}">
+				</div>
+				<div class="mp-control mp-control-inline">
+					<label for="mp-shop-sort">{% if en %}Sort by{% else %}ترتيب حسب{% endif %}</label>
+					<select id="mp-shop-sort" class="mp-select" name="sort" data-mp-autosubmit>
+						<option value="newest" {% if f.sort == "newest" %}selected{% endif %}>{% if en %}Newest{% else %}الأحدث{% endif %}</option>
+						<option value="price_asc" {% if f.sort == "price_asc" %}selected{% endif %}>{% if en %}Price: low to high{% else %}السعر: من الأقل{% endif %}</option>
+						<option value="price_desc" {% if f.sort == "price_desc" %}selected{% endif %}>{% if en %}Price: high to low{% else %}السعر: من الأعلى{% endif %}</option>
+						<option value="name" {% if f.sort == "name" %}selected{% endif %}>{% if en %}Name{% else %}الاسم{% endif %}</option>
+					</select>
+				</div>
+			</div>
+			<details class="mp-filters-more" data-mp-filters-more open>
+				<summary class="mp-button mp-button-secondary">{{ mp_icon("search") | safe }}<span>{% if en %}Filters{% else %}تصفية{% endif %}</span>{% if catalog.active %}<span class="mp-filters-count">{{ catalog.active | length }}</span>{% endif %}</summary>
+				<div class="mp-filters-grid">
+					<div class="mp-control">
+						<label for="mp-shop-group">{% if en %}Category{% else %}القسم{% endif %}</label>
+						<select id="mp-shop-group" class="mp-select" name="item_group" data-mp-autosubmit>
+							<option value="">{% if en %}All categories{% else %}كل الأقسام{% endif %}</option>
+							{% for group in catalog.item_groups %}<option value="{{ group }}" {% if f.item_group == group %}selected{% endif %}>{{ group }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="mp-control">
+						<label for="mp-shop-brand">{% if en %}Brand{% else %}العلامة التجارية{% endif %}</label>
+						<select id="mp-shop-brand" class="mp-select" name="brand" data-mp-autosubmit>
+							<option value="">{% if en %}All brands{% else %}كل العلامات{% endif %}</option>
+							{% for brand in catalog.brands or [] %}<option value="{{ brand }}" {% if f.brand == brand %}selected{% endif %}>{{ brand }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="mp-control">
+						<label for="mp-shop-pet">{% if en %}Pet{% else %}الحيوان{% endif %}</label>
+						<select id="mp-shop-pet" class="mp-select" name="pet_type" data-mp-autosubmit>
+							<option value="">{% if en %}All pets{% else %}كل الحيوانات{% endif %}</option>
+							{% for value in catalog.pet_types %}<option value="{{ value }}" {% if f.pet_type == value %}selected{% endif %}>{{ value if en else pet_ar.get(value, value) }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="mp-control">
+						<label for="mp-shop-stage">{% if en %}Age{% else %}العمر{% endif %}</label>
+						<select id="mp-shop-stage" class="mp-select" name="life_stage" data-mp-autosubmit>
+							<option value="">{% if en %}Any age{% else %}أي عمر{% endif %}</option>
+							{% for value in catalog.life_stages %}<option value="{{ value }}" {% if f.life_stage == value %}selected{% endif %}>{{ value if en else stage_ar.get(value, value) }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="mp-control">
+						<label for="mp-shop-size">{% if en %}Size{% else %}الحجم{% endif %}</label>
+						<select id="mp-shop-size" class="mp-select" name="size" data-mp-autosubmit>
+							<option value="">{% if en %}Any size{% else %}أي حجم{% endif %}</option>
+							{% for value in catalog.sizes %}<option value="{{ value }}" {% if f.size == value %}selected{% endif %}>{{ value if en else size_ar.get(value, value) }}</option>{% endfor %}
+						</select>
+					</div>
+					<fieldset class="mp-control mp-range">
+						<legend>{% if en %}Price (EGP){% else %}السعر (ج.م){% endif %}</legend>
+						<div class="mp-range-inputs">
+							<input class="mp-input" name="price_min" value="{{ f.price_min }}" inputmode="decimal" aria-label="{% if en %}Minimum price{% else %}أقل سعر{% endif %}" placeholder="{% if en %}From{% else %}من{% endif %}">
+							<span aria-hidden="true">–</span>
+							<input class="mp-input" name="price_max" value="{{ f.price_max }}" inputmode="decimal" aria-label="{% if en %}Maximum price{% else %}أعلى سعر{% endif %}" placeholder="{% if en %}To{% else %}إلى{% endif %}">
+						</div>
+					</fieldset>
+					<div class="mp-filters-actions">
+						<button class="mp-button" type="submit">{% if en %}Apply{% else %}تطبيق{% endif %}</button>
+						{% if catalog.active %}<a class="mp-button mp-button-ghost" href="{{ catalog.clear_href }}">{% if en %}Clear all{% else %}مسح الكل{% endif %}</a>{% endif %}
+					</div>
+				</div>
+			</details>
+		</form>
+		<div class="mp-results-bar">
+			<p class="mp-results-count" aria-live="polite">{% if en %}{{ catalog.total }} products{% else %}{{ catalog.total }} منتج{% endif %}</p>
+			{% if catalog.active %}
+			<ul class="mp-active-filters" aria-label="{% if en %}Active filters{% else %}التصفية الحالية{% endif %}">
+				{% for chip in catalog.active %}
+				{% set value = chip.value %}
+				{% if not en and chip.key == "pet_type" %}{% set value = pet_ar.get(value, value) %}{% elif not en and chip.key == "life_stage" %}{% set value = stage_ar.get(value, value) %}{% elif not en and chip.key == "size" %}{% set value = size_ar.get(value, value) %}{% endif %}
+				<li><a href="{{ chip.href }}" aria-label="{% if en %}Remove{% else %}إزالة{% endif %} {{ value }}"><span>{{ field_names[chip.key][0] if en else field_names[chip.key][1] }}: {{ value }}</span>{{ mp_icon("close") | safe }}</a></li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+		</div>
+		{% if catalog["items"] %}
+		<ul class="mp-grid products">
+			{% for item in catalog["items"] %}
+			<li>{{ product_card(item, language) }}</li>
+			{% endfor %}
+		</ul>
+		{% else %}
+		<div class="mp-empty">
+			<p>{% if en %}No products match these filters.{% else %}لا توجد منتجات بهذه التصفية.{% endif %}</p>
+			<a class="mp-button mp-button-secondary" href="{{ catalog.clear_href }}">{% if en %}Clear filters{% else %}مسح التصفية{% endif %}</a>
+		</div>
+		{% endif %}
+		{% if catalog.pages > 1 %}
+		<nav class="mp-pager" aria-label="{% if en %}Pages{% else %}الصفحات{% endif %}">
+			{% if catalog.page > 1 %}<a class="mp-button mp-button-secondary" rel="prev" href="?{{ catalog.query }}&page={{ catalog.page - 1 }}">{% if en %}Previous{% else %}السابق{% endif %}</a>{% else %}<span class="mp-button mp-button-secondary" aria-disabled="true">{% if en %}Previous{% else %}السابق{% endif %}</span>{% endif %}
+			<span class="mp-pager-status">{% if en %}Page {{ catalog.page }} of {{ catalog.pages }}{% else %}صفحة {{ catalog.page }} من {{ catalog.pages }}{% endif %}</span>
+			{% if catalog.page < catalog.pages %}<a class="mp-button mp-button-secondary" rel="next" href="?{{ catalog.query }}&page={{ catalog.page + 1 }}">{% if en %}Next{% else %}التالي{% endif %}</a>{% else %}<span class="mp-button mp-button-secondary" aria-disabled="true">{% if en %}Next{% else %}التالي{% endif %}</span>{% endif %}
+		</nav>
+		{% endif %}
+		{% endif %}
+	{% elif section.component_type == "category_strip" %}
+		{% if fields.title is mapping and fields.title[language] %}<h2>{{ fields.title[language] }}</h2>{% endif %}
+		<div class="mp-strip mp-shape-{{ block.shape or 'circle' }}">
+			{% for tile in block.tiles %}
+			<a href="{{ tile.href }}">
+				<span class="mp-tile">{% if tile.image %}<img src="{{ tile.image }}" alt="{{ tile.alt }}" loading="lazy">{% else %}{{ tile.letter }}{% endif %}</span>
+				<span>{{ tile.name }}</span>
+			</a>
+			{% endfor %}
+		</div>
+	{% elif section.component_type == "promo_banner_grid" %}
+		<div class="mp-banners mp-banners-{{ fields.layout.ar if fields.layout is mapping else 'two_equal' }}">
+			{% for banner in block.banners %}
+			<a class="mp-banner" href="{{ banner.href }}"><img src="{{ banner.src }}" alt="{{ banner.alt }}" loading="lazy"></a>
+			{% endfor %}
+		</div>
+	{% elif section.component_type == "product_carousel" %}
+		<div class="mp-section-head">
+			<h2>{{ fields.title[language] }}</h2>
+			{% if block.see_all %}<a href="{{ block.see_all }}">{% if language == "en" %}See all{% else %}عرض الكل{% endif %}</a>{% endif %}
+		</div>
+		<div class="mp-scroller">
+			{% for item in block.products %}{{ product_card(item, language) }}{% endfor %}
+		</div>
+	{% elif section.component_type == "product_tabs" %}
+		<h2>{{ fields.title[language] }}</h2>
+		<div class="mp-tabs" data-mp-tabs role="tablist">
+			{% for tab in block.tabs %}
+			<button type="button" role="tab" id="tab-{{ tab.id }}" aria-controls="panel-{{ tab.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}" data-group="{{ tab.group }}" data-limit="{{ tab.limit }}">{{ tab.label }}</button>
+			{% endfor %}
+		</div>
+		{% for tab in block.tabs %}
+		<div role="tabpanel" id="panel-{{ tab.id }}" aria-labelledby="tab-{{ tab.id }}" {% if not loop.first %}hidden{% endif %} {% if tab.products %}data-loaded="1"{% endif %}>
+			{% if tab.products %}
+			<div class="mp-scroller">{% for item in tab.products %}{{ product_card(item, language) }}{% endfor %}</div>
+			{% endif %}
+		</div>
+		{% endfor %}
+	{% elif section.component_type == "brand_strip" %}
+		{% if fields.title is mapping and fields.title[language] %}<h2>{{ fields.title[language] }}</h2>{% endif %}
+		<div class="mp-brands">
+			{% for brand in block.brands %}
+			<a href="{{ brand.href }}">{% if brand.image %}<img src="{{ brand.image }}" alt="{{ brand.name }}" loading="lazy">{% else %}{{ brand.name }}{% endif %}</a>
+			{% endfor %}
+		</div>
+	{% elif section.component_type == "features_row" %}
+		{% if fields.title is mapping and fields.title[language] %}<h2>{{ fields.title[language] }}</h2>{% endif %}
+		{% if fields.badges %}
+		<div class="mp-badges">
+			{% for badge in fields.badges %}
+			<article class="mp-badge-card">
+				{{ mp_icon(badge.icon.ar if badge.icon is mapping else "") | safe }}
+				<div>
+					<h3>{{ badge.title[language] if badge.title is mapping else "" }}</h3>
+					{% if badge.text is mapping and badge.text[language] %}<p>{{ badge.text[language] }}</p>{% endif %}
+				</div>
+			</article>
+			{% endfor %}
+		</div>
+		{% endif %}
+	{% elif section.component_type == "banner" %}
+		<h2>{{ fields.title[language] }}</h2>
+		{% if fields.image is mapping and fields.image[language] %}
+		<img src="{{ fields.image[language] }}" alt="{{ fields.image['alt_' ~ language] or '' }}" loading="lazy">
+		{% endif %}
+	{% elif section.component_type == "image_text" %}
+		<h2>{{ fields.title[language] }}</h2>
+		{% if fields.image is mapping and fields.image[language] %}
+		<img src="{{ fields.image[language] }}" alt="{{ fields.image['alt_' ~ language] or '' }}" loading="lazy">
+		{% endif %}
+	{% elif section.component_type == "category_grid" %}
+		{% if fields.title is mapping %}<h2>{{ fields.title[language] }}</h2>{% endif %}
+	{% endif %}
+</section>
+{% endif %}
+{% endfor %}

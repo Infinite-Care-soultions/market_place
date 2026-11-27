@@ -1,0 +1,191 @@
+[
+ {
+  "doctype": "Governorate",
+  "name": "cairo",
+  "governorate_key": "cairo",
+  "name_ar": "القاهرة",
+  "name_en": "Cairo"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "giza",
+  "governorate_key": "giza",
+  "name_ar": "الجيزة",
+  "name_en": "Giza"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "alexandria",
+  "governorate_key": "alexandria",
+  "name_ar": "الإسكندرية",
+  "name_en": "Alexandria"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "dakahlia",
+  "governorate_key": "dakahlia",
+  "name_ar": "الدقهلية",
+  "name_en": "Dakahlia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "red-sea",
+  "governorate_key": "red-sea",
+  "name_ar": "البحر الأحمر",
+  "name_en": "Red Sea"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "beheira",
+  "governorate_key": "beheira",
+  "name_ar": "البحيرة",
+  "name_en": "Beheira"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "fayoum",
+  "governorate_key": "fayoum",
+  "name_ar": "الفيوم",
+  "name_en": "Fayoum"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "gharbia",
+  "governorate_key": "gharbia",
+  "name_ar": "الغربية",
+  "name_en": "Gharbia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "ismailia",
+  "governorate_key": "ismailia",
+  "name_ar": "الإسماعيلية",
+  "name_en": "Ismailia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "monufia",
+  "governorate_key": "monufia",
+  "name_ar": "المنوفية",
+  "name_en": "Monufia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "minya",
+  "governorate_key": "minya",
+  "name_ar": "المنيا",
+  "name_en": "Minya"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "qalyubia",
+  "governorate_key": "qalyubia",
+  "name_ar": "القليوبية",
+  "name_en": "Qalyubia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "new-valley",
+  "governorate_key": "new-valley",
+  "name_ar": "الوادي الجديد",
+  "name_en": "New Valley"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "suez",
+  "governorate_key": "suez",
+  "name_ar": "السويس",
+  "name_en": "Suez"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "aswan",
+  "governorate_key": "aswan",
+  "name_ar": "أسوان",
+  "name_en": "Aswan"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "assiut",
+  "governorate_key": "assiut",
+  "name_ar": "أسيوط",
+  "name_en": "Assiut"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "beni-suef",
+  "governorate_key": "beni-suef",
+  "name_ar": "بني سويف",
+  "name_en": "Beni Suef"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "port-said",
+  "governorate_key": "port-said",
+  "name_ar": "بورسعيد",
+  "name_en": "Port Said"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "damietta",
+  "governorate_key": "damietta",
+  "name_ar": "دمياط",
+  "name_en": "Damietta"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "sharqia",
+  "governorate_key": "sharqia",
+  "name_ar": "الشرقية",
+  "name_en": "Sharqia"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "south-sinai",
+  "governorate_key": "south-sinai",
+  "name_ar": "جنوب سيناء",
+  "name_en": "South Sinai"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "kafr-el-sheikh",
+  "governorate_key": "kafr-el-sheikh",
+  "name_ar": "كفر الشيخ",
+  "name_en": "Kafr El Sheikh"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "matrouh",
+  "governorate_key": "matrouh",
+  "name_ar": "مطروح",
+  "name_en": "Matrouh"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "luxor",
+  "governorate_key": "luxor",
+  "name_ar": "الأقصر",
+  "name_en": "Luxor"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "qena",
+  "governorate_key": "qena",
+  "name_ar": "قنا",
+  "name_en": "Qena"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "north-sinai",
+  "governorate_key": "north-sinai",
+  "name_ar": "شمال سيناء",
+  "name_en": "North Sinai"
+ },
+ {
+  "doctype": "Governorate",
+  "name": "sohag",
+  "governorate_key": "sohag",
+  "name_ar": "سوهاج",
+  "name_en": "Sohag"
+ }
+]

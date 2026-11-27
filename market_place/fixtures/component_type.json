@@ -1,0 +1,128 @@
+[
+ {
+  "doctype": "Component Type",
+  "name": "header",
+  "type_key": "header",
+  "title": "Header",
+  "template_path": "market_place/templates/components/header.html",
+  "allowed_pages": "",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"announcement_text\", \"label\": \"Announcement\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"announcement_link\", \"label\": \"Announcement link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}, {\"key\": \"search_placeholder\", \"label\": \"Search placeholder\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"show_delivery_location\", \"label\": \"Show delivery location\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"yes\", \"no\"]}, {\"key\": \"departments\", \"label\": \"Departments\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 1, \"max_rows\": 8, \"fields\": [{\"key\": \"item_group\", \"label\": \"Item Group\", \"value_type\": \"item_group\", \"required\": true, \"repeatable\": false, \"translatable\": false}, {\"key\": \"featured_image\", \"label\": \"Featured image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"translatable\": true}, {\"key\": \"featured_link\", \"label\": \"Featured link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "footer",
+  "type_key": "footer",
+  "title": "Footer",
+  "template_path": "market_place/templates/components/footer.html",
+  "allowed_pages": "",
+  "field_definitions": "[{\"key\": \"note\", \"label\": \"Note\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"copyright_text\", \"label\": \"Copyright\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"col1_title\", \"label\": \"Column 1 title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 30}, {\"key\": \"col2_title\", \"label\": \"Column 2 title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 30}, {\"key\": \"col3_title\", \"label\": \"Column 3 title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 30}, {\"key\": \"col4_title\", \"label\": \"Column 4 title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 30}, {\"key\": \"col1_links\", \"label\": \"Column 1 links\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 8, \"fields\": [{\"key\": \"label\", \"label\": \"Label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 40}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}, {\"key\": \"col2_links\", \"label\": \"Column 2 links\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 8, \"fields\": [{\"key\": \"label\", \"label\": \"Label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 40}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}, {\"key\": \"col3_links\", \"label\": \"Column 3 links\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 8, \"fields\": [{\"key\": \"label\", \"label\": \"Label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 40}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}, {\"key\": \"col4_links\", \"label\": \"Column 4 links\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 8, \"fields\": [{\"key\": \"label\", \"label\": \"Label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 40}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}, {\"key\": \"popular_searches\", \"label\": \"Popular searches\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 12, \"fields\": [{\"key\": \"label\", \"label\": \"Label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 40}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}, {\"key\": \"seo_text\", \"label\": \"SEO text\", \"value_type\": \"rich\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 2000}, {\"key\": \"contact_phone\", \"label\": \"Phone\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"max_length\": 20, \"format\": \"phone\"}, {\"key\": \"contact_whatsapp\", \"label\": \"WhatsApp\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"max_length\": 20, \"format\": \"phone\"}, {\"key\": \"contact_email\", \"label\": \"Email\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"max_length\": 140, \"format\": \"email\"}, {\"key\": \"social_links\", \"label\": \"Social links\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 0, \"max_rows\": 5, \"fields\": [{\"key\": \"network\", \"label\": \"Network\", \"value_type\": \"select\", \"required\": true, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"facebook\", \"instagram\", \"tiktok\", \"youtube\", \"x\"]}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"https_only\": true}]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "hero",
+  "type_key": "hero",
+  "title": "Hero",
+  "template_path": "market_place/templates/components/hero.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"subtitle\", \"label\": \"Subtitle\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"image\", \"label\": \"Image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"translatable\": true}, {\"key\": \"button_link\", \"label\": \"Button link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}, {\"key\": \"slides\", \"label\": \"Slides\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 1, \"max_rows\": 8, \"fields\": [{\"key\": \"image_desktop\", \"label\": \"Desktop image\", \"value_type\": \"image\", \"required\": true, \"repeatable\": false, \"translatable\": true}, {\"key\": \"image_mobile\", \"label\": \"Mobile image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"translatable\": true}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}, {\"key\": \"headline\", \"label\": \"Headline\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"subtext\", \"label\": \"Subtext\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 120}, {\"key\": \"button_label\", \"label\": \"Button label\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 24}]}, {\"key\": \"autoplay\", \"label\": \"Autoplay\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"on\", \"off\"]}, {\"key\": \"interval_seconds\", \"label\": \"Interval\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"4\", \"5\", \"6\", \"8\", \"10\"]}, {\"key\": \"show_dots\", \"label\": \"Show dots\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"yes\", \"no\"]}, {\"key\": \"show_arrows\", \"label\": \"Show arrows\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"yes\", \"no\"]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "category_grid",
+  "type_key": "category_grid",
+  "title": "Category Grid",
+  "template_path": "market_place/templates/components/category_grid.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"select_options\": []}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "product_grid",
+  "type_key": "product_grid",
+  "title": "Product Grid",
+  "template_path": "market_place/templates/components/product_grid.html",
+  "allowed_pages": "shop",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"select_options\": []}, {\"key\": \"item_group\", \"label\": \"Item Group\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"select_options\": []}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "image_text",
+  "type_key": "image_text",
+  "title": "Image and Text",
+  "template_path": "market_place/templates/components/image_text.html",
+  "allowed_pages": "home,about",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"select_options\": []}, {\"key\": \"body\", \"label\": \"Body\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"select_options\": []}, {\"key\": \"image\", \"label\": \"Image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"select_options\": []}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"select_options\": []}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "rich_text",
+  "type_key": "rich_text",
+  "title": "Rich Text",
+  "template_path": "market_place/templates/components/rich_text.html",
+  "allowed_pages": "about,terms",
+  "field_definitions": "[{\"key\": \"body\", \"label\": \"Body\", \"value_type\": \"rich\", \"required\": true, \"repeatable\": false, \"select_options\": []}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "banner",
+  "type_key": "banner",
+  "title": "Banner",
+  "template_path": "market_place/templates/components/banner.html",
+  "allowed_pages": "home,shop",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"select_options\": []}, {\"key\": \"image\", \"label\": \"Image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"select_options\": []}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"select_options\": []}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "features_row",
+  "type_key": "features_row",
+  "title": "Features",
+  "template_path": "market_place/templates/components/features_row.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"badges\", \"label\": \"Badges\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 2, \"max_rows\": 5, \"fields\": [{\"key\": \"icon\", \"label\": \"Icon\", \"value_type\": \"icon\", \"required\": true, \"repeatable\": false, \"translatable\": false}, {\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 30}, {\"key\": \"text\", \"label\": \"Text\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 80}]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "category_strip",
+  "type_key": "category_strip",
+  "title": "Category strip",
+  "template_path": "market_place/templates/components/category_strip.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"categories\", \"label\": \"Categories\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 3, \"max_rows\": 16, \"fields\": [{\"key\": \"item_group\", \"label\": \"Item Group\", \"value_type\": \"item_group\", \"required\": true, \"repeatable\": false, \"translatable\": false}, {\"key\": \"image_override\", \"label\": \"Image\", \"value_type\": \"image\", \"required\": false, \"repeatable\": false, \"translatable\": true}]}, {\"key\": \"shape\", \"label\": \"Shape\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"circle\", \"rounded\"]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "product_carousel",
+  "type_key": "product_carousel",
+  "title": "Product carousel",
+  "template_path": "market_place/templates/components/product_carousel.html",
+  "allowed_pages": "home,about",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"source\", \"label\": \"Source\", \"value_type\": \"select\", \"required\": true, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"newest\", \"by_item_group\", \"by_pet_type\", \"manual\"]}, {\"key\": \"item_group\", \"label\": \"Item Group\", \"value_type\": \"item_group\", \"required\": false, \"repeatable\": false, \"translatable\": false}, {\"key\": \"pet_type\", \"label\": \"Pet type\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"Dog\", \"Cat\", \"Bird\", \"Fish\", \"Small Animal\", \"Other\"]}, {\"key\": \"products\", \"label\": \"Products\", \"value_type\": \"group\", \"required\": false, \"repeatable\": true, \"min_rows\": 1, \"max_rows\": 12, \"fields\": [{\"key\": \"product\", \"label\": \"Product\", \"value_type\": \"product\", \"required\": true, \"repeatable\": false, \"translatable\": false}]}, {\"key\": \"limit\", \"label\": \"Limit\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"6\", \"8\", \"10\", \"12\"]}, {\"key\": \"see_all_link\", \"label\": \"See all link\", \"value_type\": \"link\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "promo_banner_grid",
+  "type_key": "promo_banner_grid",
+  "title": "Promo banners",
+  "template_path": "market_place/templates/components/promo_banner_grid.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"layout\", \"label\": \"Layout\", \"value_type\": \"select\", \"required\": true, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"two_equal\", \"three_equal\", \"one_wide_two_small\"]}, {\"key\": \"banners\", \"label\": \"Banners\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 1, \"max_rows\": 6, \"fields\": [{\"key\": \"image\", \"label\": \"Image\", \"value_type\": \"image\", \"required\": true, \"repeatable\": false, \"translatable\": true}, {\"key\": \"link\", \"label\": \"Link\", \"value_type\": \"link\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"https_only\": false}]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "product_tabs",
+  "type_key": "product_tabs",
+  "title": "Product tabs",
+  "template_path": "market_place/templates/components/product_tabs.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"tabs\", \"label\": \"Tabs\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 2, \"max_rows\": 6, \"fields\": [{\"key\": \"tab_label\", \"label\": \"Tab label\", \"value_type\": \"text\", \"required\": true, \"repeatable\": false, \"translatable\": true, \"max_length\": 24}, {\"key\": \"item_group\", \"label\": \"Item Group\", \"value_type\": \"item_group\", \"required\": true, \"repeatable\": false, \"translatable\": false}]}, {\"key\": \"limit\", \"label\": \"Limit\", \"value_type\": \"select\", \"required\": false, \"repeatable\": false, \"translatable\": false, \"select_options\": [\"6\", \"8\", \"10\"]}]"
+ },
+ {
+  "doctype": "Component Type",
+  "name": "brand_strip",
+  "type_key": "brand_strip",
+  "title": "Brand strip",
+  "template_path": "market_place/templates/components/brand_strip.html",
+  "allowed_pages": "home",
+  "field_definitions": "[{\"key\": \"title\", \"label\": \"Title\", \"value_type\": \"text\", \"required\": false, \"repeatable\": false, \"translatable\": true, \"max_length\": 60}, {\"key\": \"brands\", \"label\": \"Brands\", \"value_type\": \"group\", \"required\": true, \"repeatable\": true, \"min_rows\": 3, \"max_rows\": 12, \"fields\": [{\"key\": \"brand\", \"label\": \"Brand\", \"value_type\": \"brand\", \"required\": true, \"repeatable\": false, \"translatable\": false}]}]"
+ }
+]

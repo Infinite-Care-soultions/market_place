@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "creation": "2026-11-17 21:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "field_key",
+  "row_key",
+  "language",
+  "text_value",
+  "rich_value",
+  "image_value",
+  "image_alt_text",
+  "link_value",
+  "select_value",
+  "sort_order"
+ ],
+ "fields": [
+  {
+   "fieldname": "field_key",
+   "fieldtype": "Data",
+   "label": "Field Key",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "row_key",
+   "fieldtype": "Data",
+   "label": "Row Key",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "ar\nen",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "text_value",
+   "fieldtype": "Small Text",
+   "label": "Text"
+  },
+  {
+   "fieldname": "rich_value",
+   "fieldtype": "Text Editor",
+   "label": "Rich Text"
+  },
+  {
+   "fieldname": "image_value",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "fieldname": "image_alt_text",
+   "fieldtype": "Data",
+   "label": "Image Alt Text"
+  },
+  {
+   "fieldname": "link_value",
+   "fieldtype": "Data",
+   "label": "Link"
+  },
+  {
+   "fieldname": "select_value",
+   "fieldtype": "Data",
+   "label": "Select"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order",
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-17 21:30:00",
+ "module": "Market Place",
+ "name": "Component Content",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "sort_order",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "istable": 1
+}

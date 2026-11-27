@@ -1,0 +1,18 @@
+<h1>{{ title }}</h1>
+<ul class="products">
+	{% for product in products %}
+	<li data-item-code="{{ product.name }}">{{ product.item_name }}</li>
+	{% endfor %}
+</ul>
+<ul class="cart">
+	{% for line in cart %}
+	<li data-cart-item="{{ line.item_code }}">{{ line.qty }}</li>
+	{% endfor %}
+</ul>
+<p data-cart-count="{{ cart|length }}"></p>
+<ul class="wishlist">
+	{% for item_code in wishlist %}
+	<li data-wish-item="{{ item_code }}"></li>
+	{% endfor %}
+</ul>
+<p data-wishlist-count="{{ wishlist|length }}"></p>

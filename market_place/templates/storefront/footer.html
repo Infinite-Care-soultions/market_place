@@ -1,0 +1,76 @@
+{% set fields = footer.fields if footer.fields is mapping else {} %}
+{% set shop_name = (theme.shop_name_en if language == "en" else theme.shop_name_ar) if theme else "" %}
+{% set phone = fields.contact_phone.ar if fields.contact_phone is mapping else "" %}
+{% set whatsapp = fields.contact_whatsapp.ar if fields.contact_whatsapp is mapping else "" %}
+{% set email = fields.contact_email.ar if fields.contact_email is mapping else "" %}
+{% set note = fields.note[language] if fields.note is mapping else "" %}
+<footer class="mp-footer" data-component="footer">
+	<div class="mp-footer-top">
+		<section class="mp-footer-brand" aria-label="{% if language == 'en' %}About the shop{% else %}عن المتجر{% endif %}">
+			{% if shop_name %}<p class="mp-footer-name">{{ shop_name }}</p>{% endif %}
+			{% if note %}<p class="mp-footer-note">{{ note }}</p>{% endif %}
+			{% if phone or wa_href(whatsapp) or email %}
+			<ul class="mp-footer-contact">
+				{% if phone %}<li><span>{% if language == "en" %}Phone{% else %}الهاتف{% endif %}</span><a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a></li>{% endif %}
+				{% if wa_href(whatsapp) %}<li><span>{% if language == "en" %}WhatsApp{% else %}واتساب{% endif %}</span><a href="{{ wa_href(whatsapp) }}" dir="ltr" rel="noopener">{{ whatsapp }}</a></li>{% endif %}
+				{% if email %}<li><span>{% if language == "en" %}Email{% else %}البريد{% endif %}</span><a href="mailto:{{ email }}" dir="ltr">{{ email }}</a></li>{% endif %}
+			</ul>
+			{% endif %}
+			{% if wa_href(whatsapp) %}
+			<a class="mp-footer-whatsapp" href="{{ wa_href(whatsapp) }}" rel="noopener">{{ mp_icon("support") | safe }}<span>{% if language == "en" %}Chat with us on WhatsApp{% else %}تواصل معنا عبر واتساب{% endif %}</span></a>
+			{% endif %}
+			{% if fields.social_links %}
+			<ul class="mp-socials" aria-label="{% if language == 'en' %}Follow us{% else %}تابعنا{% endif %}">
+				{% for social in fields.social_links %}
+				{% set href = social.link[language] or social.link.ar if social.link is mapping else "" %}
+				{% set network = social.network.ar if social.network is mapping else "" %}
+				{% if href %}<li><a href="{{ href }}" rel="noopener" data-network="{{ network }}">{{ {"x": "X", "tiktok": "TikTok", "youtube": "YouTube"}.get(network, network | capitalize) }}</a></li>{% endif %}
+				{% endfor %}
+			</ul>
+			{% endif %}
+		</section>
+		{% for number in (1, 2, 3, 4) %}
+		{% set title = fields["col" ~ number ~ "_title"] %}
+		{% set links = fields["col" ~ number ~ "_links"] or [] %}
+		{% if (title is mapping and title[language]) or links %}
+		{# Open in the HTML so desktop works without JS. The script folds them into accordions on phones. #}
+		<details class="mp-footer-col" open>
+			<summary>{{ title[language] if title is mapping else "" }}</summary>
+			<ul>
+				{% for link in links %}
+				{% set label = link.label[language] if link.label is mapping else "" %}
+				{% set href = (link.link[language] or link.link.ar) if link.link is mapping else "" %}
+				{% if label and href %}<li><a href="{{ href }}">{{ label }}</a></li>{% endif %}
+				{% endfor %}
+			</ul>
+		</details>
+		{% endif %}
+		{% endfor %}
+	</div>
+	{% if fields.popular_searches %}
+	<section class="mp-footer-searches" aria-labelledby="mp-popular-title">
+		<h2 id="mp-popular-title">{% if language == "en" %}Popular searches{% else %}عمليات بحث شائعة{% endif %}</h2>
+		<div class="mp-chips">
+			{% for chip in fields.popular_searches %}
+			{% set label = chip.label[language] if chip.label is mapping else "" %}
+			{% set href = (chip.link[language] or chip.link.ar) if chip.link is mapping else "" %}
+			{% if label and href %}<a href="{{ href }}">{{ label }}</a>{% endif %}
+			{% endfor %}
+		</div>
+	</section>
+	{% endif %}
+	{% if fields.seo_text is mapping and fields.seo_text[language] %}
+	<section class="mp-footer-seo">
+		<div class="mp-seo" id="mp-seo">{{ fields.seo_text[language] | safe }}</div>
+		<button type="button" class="mp-more" data-mp-more aria-expanded="false" aria-controls="mp-seo" data-more="{% if language == 'en' %}Read more{% else %}اقرأ المزيد{% endif %}" data-less="{% if language == 'en' %}Show less{% else %}عرض أقل{% endif %}" hidden>{% if language == "en" %}Read more{% else %}اقرأ المزيد{% endif %}</button>
+	</section>
+	{% endif %}
+	<div class="mp-footer-bottom">
+		{% if fields.copyright_text is mapping and fields.copyright_text[language] %}
+		<p>{{ fields.copyright_text[language] }}</p>
+		{% elif shop_name %}
+		<p>© {{ shop_name }}</p>
+		{% endif %}
+		<a class="mp-to-top" href="#mp-top" data-mp-to-top>{% if language == "en" %}Back to top{% else %}العودة للأعلى{% endif %}<span aria-hidden="true">↑</span></a>
+	</div>
+</footer>

@@ -1,0 +1,43 @@
+{
+ "doctype": "Item",
+ "sync_on_migrate": 1,
+ "custom_fields": [
+  {
+   "dt": "Item",
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "label": "Show on Website",
+   "insert_after": "disabled",
+   "module": "Market Place",
+   "default": "0"
+  },
+  {
+   "dt": "Item",
+   "fieldname": "pet_type",
+   "fieldtype": "Select",
+   "label": "Pet Type",
+   "insert_after": "show_on_website",
+   "module": "Market Place",
+   "options": "\nDog\nCat\nBird\nFish\nSmall Animal\nOther"
+  },
+  {
+   "dt": "Item",
+   "fieldname": "life_stage",
+   "fieldtype": "Select",
+   "label": "Life Stage",
+   "insert_after": "pet_type",
+   "module": "Market Place",
+   "options": "\nAll\nPuppy/Kitten\nAdult\nSenior"
+  },
+  {
+   "dt": "Item",
+   "fieldname": "size",
+   "fieldtype": "Select",
+   "label": "Size",
+   "insert_after": "life_stage",
+   "module": "Market Place",
+   "options": "\nAll\nSmall\nMedium\nLarge"
+  }
+ ],
+ "property_setters": []
+}

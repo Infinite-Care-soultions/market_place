@@ -1,0 +1,33 @@
+{% macro product_card(item, language) -%}
+<article class="mp-card" data-item-code="{{ item.item_code }}">
+	<div class="mp-card-media">
+		{% if item.is_new %}<span class="mp-badge">{% if language == "en" %}New{% else %}جديد{% endif %}</span>{% endif %}
+		<a href="{{ item.route }}">
+			{% if item.image %}<img src="{{ item.image }}" alt="{{ item.item_name }}" loading="lazy">{% else %}<span class="mp-noimage" aria-hidden="true">{{ mp_icon("paw") | safe }}</span>{% endif %}
+		</a>
+		<button type="button" class="mp-icon-button mp-wish" data-mp-wish data-item="{{ item.item_code }}" aria-pressed="false" aria-label="{% if language == 'en' %}Save{% else %}حفظ{% endif %}">
+			{{ mp_icon("heart") | safe }}
+		</button>
+	</div>
+	<h3><a href="{{ item.route }}">{{ item.item_name }}</a></h3>
+	{% if item.rate is not none %}<p class="mp-price">{{ "%.2f"|format(item.rate) }} {% if language == "en" %}EGP{% else %}ج.م{% endif %}</p>{% else %}<p class="mp-price mp-price-soon">{% if language == "en" %}Price coming soon{% else %}السعر قريباً{% endif %}</p>{% endif %}
+	{% if item.rate is none %}
+	<button class="mp-add mp-button mp-button-sm" type="button" disabled aria-disabled="true">{% if language == "en" %}Not available yet{% else %}غير متاح للشراء حالياً{% endif %}</button>
+	{% elif item.in_stock != false %}
+	<a class="mp-add mp-button mp-button-sm" href="{{ item.route }}" data-mp-add data-item="{{ item.item_code }}">{{ mp_icon("cart") | safe }}<span>{% if language == "en" %}Add to cart{% else %}أضف إلى السلة{% endif %}</span></a>
+	{% else %}
+	<button class="mp-add mp-button mp-button-sm" type="button" disabled aria-disabled="true">{% if language == "en" %}Out of stock{% else %}غير متوفر{% endif %}</button>
+	{% endif %}
+</article>
+{%- endmacro %}
+
+
+{% macro qty_input(value, id) -%}
+<div class="mp-qty" data-mp-qty>
+	<button type="button" class="mp-qty-step" data-mp-qty-step="-1" aria-label="{% if language == 'en' %}Decrease quantity{% else %}تقليل الكمية{% endif %}">−</button>
+	<label class="mp-sr" for="{{ id }}">{% if language == "en" %}Quantity{% else %}الكمية{% endif %}</label>
+	<input id="{{ id }}" class="mp-qty-input" name="qty" value="{{ value }}" inputmode="numeric" pattern="[0-9]*" size="3" aria-describedby="{{ id }}-hint">
+	<span id="{{ id }}-hint" class="mp-sr">{% if language == "en" %}1 to 999{% else %}من 1 إلى 999{% endif %}</span>
+	<button type="button" class="mp-qty-step" data-mp-qty-step="1" aria-label="{% if language == 'en' %}Increase quantity{% else %}زيادة الكمية{% endif %}">+</button>
+</div>
+{%- endmacro %}
